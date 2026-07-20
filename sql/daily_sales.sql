@@ -41,7 +41,7 @@ sales_data_ly as (
 budget_data as (
     select
         cb.budget_date as payment_date,
-        sum(cb.daily_service_budget + cb.daily_retail_budget) as sales_budget
+        sum(coalesce(cb.daily_service_budget, 0) + coalesce(cb.daily_retail_budget, 0)) as sales_budget
     from marts.finance.fact_center_budget cb
     inner join marts.common.dim_center c on cb.center_name = c.reporting_center_name
     where

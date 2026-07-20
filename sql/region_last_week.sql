@@ -75,7 +75,7 @@ select distinct
     -- sum(cb.daily_service_budget) as service_budget,
     -- sum(cb.daily_retail_budget) as retail_budget,
     c.region,
-    sum((cb.daily_service_budget + cb.daily_retail_budget)) as total_budget
+    sum((coalesce(cb.daily_service_budget, 0) + coalesce(cb.daily_retail_budget, 0))) as total_budget
 from marts.finance.fact_center_budget as cb
 inner join marts.common.dim_center as c
     on cb.center_name = c.reporting_center_name
